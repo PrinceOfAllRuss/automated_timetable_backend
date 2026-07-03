@@ -24,7 +24,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/dispatcher")
-@PreAuthorize("hasRole('DISPATCHER')") // Только диспетчер может формировать расписание
+@PreAuthorize("hasAnyRole('ADMIN', 'DISPATCHER')") // Только диспетчер может формировать расписание
 @SecurityRequirement(name = "bearerAuth")
 @Tag(name = "Dispatcher Lesson Management", description = "API для формирования расписания (Диспетчер)")
 public class LessonController {
